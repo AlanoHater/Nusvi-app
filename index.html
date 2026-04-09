@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Servicio Tecnico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f7efe4;
+      --bg-sky: #d8edf6;
+      --card: rgba(255, 255, 255, 0.85);
+      --ink: #13293d;
+      --muted: #4f6d7a;
+      --accent: #d94f04;
+      --accent-2: #1b998b;
+      --line: rgba(19, 41, 61, 0.18);
+      --shadow: 0 24px 60px rgba(19, 41, 61, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217, 79, 4, 0.2), transparent 34%),
+        radial-gradient(circle at 15% 85%, rgba(27, 153, 139, 0.2), transparent 38%),
+        linear-gradient(130deg, var(--bg-cream), var(--bg-sky));
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .form-shell {
+      width: min(920px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      animation: reveal 0.7s ease;
+    }
+
+    .head {
+      padding: 28px 28px 10px;
+      background: linear-gradient(140deg, rgba(217, 79, 4, 0.12), rgba(27, 153, 139, 0.1));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    form {
+      padding: 24px 28px 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font: inherit;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(217, 79, 4, 0.15);
+    }
+
+    .file-box {
+      border: 1.5px dashed var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .file-tip {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .preview {
+      margin-top: 12px;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: none;
+    }
+
+    .error-message {
+      margin: 0;
+      min-height: 1.1em;
+      font-size: 0.82rem;
+      color: #b3261e;
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: #b3261e;
+      box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.12);
+    }
+
+    .status-message {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+
+    .status-message.success {
+      color: #1f7a1f;
+    }
+
+    .status-message.error {
+      color: #b3261e;
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(120deg, var(--accent), #ee7a2f);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: saturate(1.1);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .head,
+      form {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .actions {
+        justify-content: stretch;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="form-shell" aria-label="Formulario de registro de servicio tecnico">
+    <header class="head">
+      <span class="tag">Formulario de atencion</span>
+      <h1>Registro de llegada a sitio</h1>
+      <p class="subtitle">Completa los datos del tecnico en el orden solicitado.</p>
+    </header>
+
+    <form id="registroForm" novalidate>
+      <div class="grid">
+        <div class="field field-full">
+          <label for="nombreTecnico">Nombre del tecnico</label>
+          <input id="nombreTecnico" name="nombreTecnico" type="text" placeholder="Ej. Juan Perez" required aria-describedby="error-nombreTecnico" aria-invalid="false" />
+          <p id="error-nombreTecnico" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="folio">No. de folio</label>
+          <input id="folio" name="folio" type="text" placeholder="Ej. FOL-2026-001" required aria-describedby="error-folio" aria-invalid="false" />
+          <p id="error-folio" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="fecha">Fecha</label>
+          <input id="fecha" name="fecha" type="date" required aria-describedby="error-fecha" aria-invalid="false" />
+          <p id="error-fecha" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="horaAsignacion">Hora de asignacion</label>
+          <input id="horaAsignacion" name="horaAsignacion" type="time" required aria-describedby="error-horaAsignacion" aria-invalid="false" />
+          <p id="error-horaAsignacion" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="horaSalida">Hora de salida</label>
+          <input id="horaSalida" name="horaSalida" type="time" required aria-describedby="error-horaSalida" aria-invalid="false" />
+          <p id="error-horaSalida" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field field-full">
+          <label for="horaLlegada">Hora de llegada a sitio</label>
+          <input id="horaLlegada" name="horaLlegada" type="time" required aria-describedby="error-horaLlegada" aria-invalid="false" />
+          <p id="error-horaLlegada" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field field-full">
+          <label for="fotoLlegada">Foto de llegada a sitio</label>
+          <div class="file-box">
+            <input id="fotoLlegada" name="fotoLlegada" type="file" accept="image/*" required aria-describedby="error-fotoLlegada" aria-invalid="false" />
+            <p class="file-tip">Sube una imagen clara del momento de llegada.</p>
+            <p id="error-fotoLlegada" class="error-message" aria-live="polite"></p>
+            <img id="preview" class="preview" alt="Previsualizacion de la foto de llegada" />
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Guardar registro</button>
+      </div>
+      <p id="formStatus" class="status-message" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
